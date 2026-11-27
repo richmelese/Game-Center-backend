@@ -80,7 +80,9 @@ export class AuthController {
       accessToken,
       this.config.jwtExpiresIn,
     );
-    return { user };
+    // Also hand the token to the page: the SuperApp's Android WebView often drops the
+    // cross-site session cookie, so the mini-app sends it back as a Bearer header instead.
+    return { user, accessToken };
   }
 
   @Public()

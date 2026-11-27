@@ -47,7 +47,15 @@ export class AuthGuard implements CanActivate {
     const [preferred, fallback] = roles?.includes(Role.ADMIN)
       ? [ADMIN_COOKIE, CUSTOMER_COOKIE]
       : [CUSTOMER_COOKIE, ADMIN_COOKIE];
-    const token = req.cookies?.[preferred] ?? req.cookies?.[fallback];
+    // A Bearer header (telebirr SuperApp, where the WebView may block the cookie) wins over
+    // cookies; @Roles() below still decides what that user may reach.
+    const header = req.headers?.authorization;
+    const bearer =
+      typeof header === 'string' && header.startsWith('Bearer ')
+        ? header.slice(7).trim()
+        : undefined;
+    const token =
+      bearer || (req.cookies?.[preferred] ?? req.cookies?.[fallback]);
     if (!token) {
       throw new UnauthorizedException('Please log in');
     }

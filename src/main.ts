@@ -51,7 +51,7 @@ async function bootstrap() {
     origin: config.frontendUrl,
     credentials: true, // the session cookie travels cross-origin (frontend/backend are separate ports/hosts)
     methods: ['GET', 'POST', 'PUT', 'PATCH'],
-    allowedHeaders: ['Content-Type'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   });
   app.setGlobalPrefix('api');
   app.useGlobalPipes(
