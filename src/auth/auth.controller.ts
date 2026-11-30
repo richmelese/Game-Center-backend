@@ -63,7 +63,9 @@ export class AuthController {
       accessToken,
       this.config.jwtExpiresIn,
     );
-    return { user };
+    // Also returned so the page can use it as a Bearer header: inside the SuperApp the
+    // WebView may not keep cookies at all, even on the same domain.
+    return { user, accessToken };
   }
 
   @Public()
